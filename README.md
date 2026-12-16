@@ -1,165 +1,225 @@
 <h1 align="center">Guía: Estilo Kali Linux en Ubuntu XFCE</h1>
 
+<h4 align="center">🚧 Proyecto en construcción 🚧</h4>
+
 ## Pasos
-- [Primer](#primer)
-- [Segundo](#segundo)
-- [Tercero](#tercero)
-- [Cuarto](#cuarto)
-- [Quinto](#quinto)
-- [Seis](#seis)
-- [Siete](#siete)
-- [Ocho](#ocho)
-- [Nueve](#nueve)
-- [Dies](#dies)
+
+- [1. Actualizar el sistema](#1-actualizar-el-sistema)
+- [2. Tema GTK de Kali](#2-tema-gtk-de-kali)
+- [3. Pack de iconos](#3-pack-de-iconos)
+- [4. Fondo de pantalla](#4-fondo-de-pantalla)
+- [5. Fuente del sistema](#5-fuente-del-sistema)
+- [6. Compositor](#6-compositor)
+- [7. Panel estilo Kali](#7-panel-estilo-kali)
+- [8. Terminal estilo Kali](#8-terminal-estilo-kali)
+- [9. Cursor](#9-cursor)
+- [10. Solución: PPA de Flat-Remix roto](#10-solución-ppa-de-flat-remix-roto)
+- [Resultado final](#resultado-final)
 - [Licencia](#licencia)
 - [Conclusión](#conclusión)
-<h4 align="center">
-🚧 Proyecto en construcción 🚧
-</h4>
+
 ---
-🪟
-##  Primer
-## 🧩 Actualice con apt update, en terminal 
-### Con permisos sudo 
+
+## 1. Actualizar el sistema
+
+🧩 Actualiza los repositorios e instala las dependencias (necesitas permisos `sudo`):
+
 ```bash
-Primer paso: 
- sudo apt update
+sudo apt update
 sudo apt install gnome-themes-extra gtk2-engines-murrine gtk2-engines-pixbuf sassc git
 ```
+
 ---
-🐧
-## Segundo
-### 2 .Paso 
-## Clonar el tema de Kali (Fuente oficial)
+
+## 2. Tema GTK de Kali
+
+🐧 Clona el tema desde la fuente oficial:
+
 ```bash
 git clone https://gitlab.com/kalilinux/packages/kali-themes.git
 cd kali-themes
 ```
-## Copiar el tema GTK
+
+Copia el tema GTK:
+
 ```bash
-sudo cp -r  cp -r themes/ /usr/share/themes/ 
+sudo cp -r share/themes/* /usr/share/themes/
 ```
-## Copiar iconos
+
+Copia los iconos:
+
 ```bash
-sudo cp -r kali-themes/share/icons/Flat-Remix-Blue-Dark /usr/share/icons/
+sudo cp -r share/icons/Flat-Remix-Blue-Dark /usr/share/icons/
 ```
-### Luego en Configuración → Apariencia → Estilo, selecciona Kali-Dark.
+
+Luego ve a **Configuración → Apariencia → Estilo** y selecciona **Kali-Dark**.
+
 ---
-🪟
-## Tercero
-## 📦 Pack de Iconos
-### Kali usa Flat-Remix en tono azul oscuro:
+
+## 3. Pack de iconos
+
+📦 Kali usa **Flat-Remix** en tono azul oscuro:
+
 ```bash
-bashsudo add-apt-repository ppa:daniruiz/flat-remix
-```
-##
-```bash
+sudo add-apt-repository ppa:daniruiz/flat-remix
 sudo apt update
 sudo apt install flat-remix
 ```
-### En Configuración → Apariencia → Iconos, selecciona Flat-Remix-Blue-Dark.
+
+Ve a **Configuración → Apariencia → Iconos** y selecciona **Flat-Remix-Blue-Dark**.
+
+> ⚠️ Si el PPA da error, sigue el [paso 10](#10-solución-ppa-de-flat-remix-roto).
+
 ---
-🍎
-##  Cuarto
-## 💬 Fondo de pantalla oficial de Kali 
-### Descargar wallpaper oficial
+
+## 4. Fondo de pantalla
+
+🖼️ Descarga el wallpaper oficial de Kali:
+
 ```bash
 wget https://gitlab.com/kalilinux/packages/kali-wallpapers/-/raw/kali/master/legacy/kali-default-1920x1080.jpg -O ~/kali-wallpaper.jpg
 ```
-### Clic derecho en el escritorio → Configuración del escritorio → selecciona la imagen descargada.
+
+Haz clic derecho en el escritorio → **Configuración del escritorio** y selecciona la imagen descargada.
+
 ---
-⚙️
-##  Quinto
-### 📡 Fuente del sistema
-##  Kali usa Cantarell como fuente principal:
+
+## 5. Fuente del sistema
+
+🔤 Kali usa **Cantarell** como fuente principal:
+
 ```bash
 sudo apt install fonts-cantarell
 ```
-## En Configuración → Apariencia → Fuentes, pon:
-### Fuente predeterminada: Cantarell Regular 11
-## Fuente monoespaciada: Monospace Regular 10
+
+En **Configuración → Apariencia → Fuentes**, pon:
+
+- **Fuente predeterminada:** Cantarell Regular 11
+- **Fuente monoespaciada:** Monospace Regular 10
+
 ---
-## Seis
-### 📦 Compositor (efectos y transparencia)
-## Activa el compositor de XFCE para dar el aspecto más pulido:
-```bash
-Configuración → Ajustes del administrador de ventanas (Tweaks) → Compositor
-✅ Activar compositor
-Sombras activadas
-Transparencia en menús: ~90%
-```
+
+## 6. Compositor
+
+✨ Activa el compositor de XFCE para darle un aspecto más pulido (efectos y transparencia).
+
+Ve a **Configuración → Ajustes del administrador de ventanas (Tweaks) → Compositor** y configura:
+
+- ✅ Activar compositor
+- ✅ Sombras activadas
+- Transparencia en menús: ~90 %
+
 ---
-## Siete
-### Panel estilo Kali
-## Kali tiene el panel abajo con un dock. Para replicarlo:
-```bash
-Clic derecho en el panel → Panel → Preferencias del panel
-Cambia la posición a abajo
-Altura: 36px
-Fondo: color sólido #1a1a2e o #13111c
-```
+
+## 7. Panel estilo Kali
+
+🧭 Kali tiene el panel abajo, como un dock. Para replicarlo, haz clic derecho en el panel → **Panel → Preferencias del panel** y cambia:
+
+- **Posición:** abajo
+- **Altura:** 36 px
+- **Fondo:** color sólido `#1a1a2e` o `#13111c`
+
 ---
-## Ocho
-### Terminal estilo Kali
-## Kali usa Zsh con una config especial
+
+## 8. Terminal estilo Kali
+
+💻 Kali usa **Zsh** con una configuración especial. Instálalo y ponlo como shell por defecto:
+
 ```bash
 sudo apt install zsh
 chsh -s $(which zsh)
 ```
-### Instalar Oh My Zsh
+
+Instala **Oh My Zsh**:
+
 ```bash
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
-### En el tema de Oh My Zsh, edita ~/.zshrc y pon:
+
+Edita `~/.zshrc` y cambia el tema:
+
 ```bash
 ZSH_THEME="agnoster"
 ```
-### Para los colores de la terminal XFCE, ve a Editar → Preferencias → Colores y usa el esquema Tango Dark o importa el esquema de Kali.
+
+Para los colores de la terminal XFCE, ve a **Editar → Preferencias → Colores** y usa el esquema **Tango Dark** o importa el esquema de Kali.
+
 ---
-## Nueve
-### Cursor
+
+## 9. Cursor
+
+🖱️ Instala el tema de cursor Breeze:
+
 ```bash
 sudo apt install breeze-cursor-theme
 ```
-## En Configuración → Mouse y Panel táctil → Tema, selecciona Breeze.
-```bash
-Resultado final esperado 🎯
-ElementoValorTema GTKKali-DarkÍconosFlat-Remix-Blue-DarkFuenteCantarell 11TerminalZsh + AgnosterPanelAbajo, oscuroCursorBreeze
-```
+
+Ve a **Configuración → Mouse y panel táctil → Tema** y selecciona **Breeze**.
+
 ---
-## Diez
-### ✅ Solucion
-## Primero, elimina el PPA roto:
+
+## 10. Solución: PPA de Flat-Remix roto
+
+✅ Si el paso 3 falla, primero elimina el PPA roto:
+
 ```bash
 sudo add-apt-repository --remove ppa:daniruiz/flat-remix
 sudo apt update
 ```
-## Luego, descarga e instala directamente desde GitHub:
-## Clonar el repositorio oficial
+
+Luego clona el repositorio oficial desde GitHub:
+
 ```bash
 git clone https://github.com/daniruiz/flat-remix.git
 cd flat-remix
 ```
-## Copiar los iconos al sistema
+
+Copia los iconos al sistema:
+
 ```bash
 sudo cp -r Flat-Remix* /usr/share/icons/
 ```
-## Verifica que quedaron instalados:
+
+Comprueba que quedaron instalados:
+
 ```bash
-bashls /usr/share/icons/ | grep Flat
+ls /usr/share/icons/ | grep Flat
 ```
+
 ---
-📜
+
+## Resultado final
+
+🎯 Así debería quedar:
+
+| Elemento | Valor |
+|----------|-------|
+| Tema GTK | Kali-Dark |
+| Iconos | Flat-Remix-Blue-Dark |
+| Fuente | Cantarell 11 |
+| Terminal | Zsh + Agnoster |
+| Panel | Abajo, oscuro |
+| Cursor | Breeze |
+
+---
+
 ## Licencia
-Creative Commons Attribution 4.0 International (CC BY 4.0)
-You are free to:
-- Share
-- Adapt
-- Redistribute
-Under the following terms:
-- Attribution — You must give appropriate credit.
-https://creativecommons.org/licenses/by/4.0/
+
+📜 **Creative Commons Attribution 4.0 International (CC BY 4.0)**
+
+Eres libre de:
+
+- **Compartir:** copiar y redistribuir el material.
+- **Adaptar:** modificar y crear a partir del material.
+
+Con la siguiente condición:
+
+- **Atribución:** debes dar el crédito correspondiente.
+
+Más información: <https://creativecommons.org/licenses/by/4.0/>
+
 ---
-🧠
+
 ## Conclusión
-Un breve resumen de los comandos que mas se pueden y que he utilizado, realizo este readme para tener mas cerca los comandos que puedo necesitar tener a mano y recordarlos de forma rapida y sencilla.
+
+🧠 Un breve resumen de los comandos que más he utilizado. Hice este README para tener a mano los comandos que puedo necesitar y recordarlos de forma rápida y sencilla.
